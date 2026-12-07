@@ -32,5 +32,22 @@ jobs:
       - name: Install pytest
         run: pip install pytest
 
-      - name: Run the calculator
-        run: pytest test_calculator.py 
+      - name: addition and subtraction
+        run: pytest test_calculator.py -k "test_add or test_subtract" -v
+
+  advanced-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+            python-version: '3.13'
+        # Runs a set of commands using the runners shell
+      - name: Install pytest
+        run: pip install pytest
+  
+      - name: multiply and divide
+        run: pytest test_calculator.py -k "test_multiply or test_divide" -v
